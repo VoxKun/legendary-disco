@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>...</title>
+    <style>
+        body { background: #000; margin: 0; height: 100vh; }
+    </style>
+</head>
+<body>
+    <!--
+        Second Life domain ban bypass.
+        Host this on GitHub Pages (or any static host).
+        SL's internal browser sees github.io, never your real domain.
+
+        Usage:
+        https://yourname.github.io/repo/redirect.html#uggcf://pung.pbqrpemnr.pp/...
+
+        The hash fragment is the ROT13-encoded target URL.
+        Double obfuscation: GitHub domain + ROT13.
+    -->
+    <script>
+        function rot13(s) {
+            return s.replace(/[a-zA-Z]/g, function(c) {
+                return String.fromCharCode(
+                    c.charCodeAt(0) + (c.toLowerCase() <= 'm' ? 13 : -13)
+                );
+            });
+        }
+
+        var hash = location.hash.slice(1);
+        if (hash) {
+            location.href = rot13(hash);
+        } else {
+            document.body.innerHTML = '<p style="color:#333;font-family:sans-serif;text-align:center;margin-top:40vh;">...</p>';
+        }
+    </script>
+</body>
+</html>
